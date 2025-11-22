@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqua Nova - Pure Fresh Natural</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* Water droplet background */
+        .water-drop {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            max-width: 600px;
+            max-height: 800px;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.2) 0%, rgba(135,206,235,0.3) 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: pulse 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        /* Floating bubbles */
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.3));
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .bubble:nth-child(1) { width: 80px; height: 80px; top: 10%; left: 15%; animation-delay: 0s; }
+        .bubble:nth-child(2) { width: 50px; height: 50px; top: 20%; right: 20%; animation-delay: 1s; }
+        .bubble:nth-child(3) { width: 30px; height: 30px; top: 40%; left: 10%; animation-delay: 2s; }
+        .bubble:nth-child(4) { width: 60px; height: 60px; bottom: 30%; right: 15%; animation-delay: 1.5s; }
+        .bubble:nth-child(5) { width: 40px; height: 40px; bottom: 15%; left: 25%; animation-delay: 0.5s; }
+        .bubble:nth-child(6) { width: 25px; height: 25px; top: 50%; right: 30%; animation-delay: 2.5s; }
+
+        /* Light rays */
+        .light-ray {
+            position: absolute;
+            top: -10%;
+            left: 30%;
+            width: 200px;
+            height: 120%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0));
+            transform: rotate(25deg);
+            animation: shimmer 5s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        .light-ray:nth-child(2) {
+            left: 50%;
+            animation-delay: 0.5s;
+        }
+
+        /* Content */
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .logo {
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: white;
+            font-weight: bold;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            animation: slideDown 1s ease-out;
+        }
+
+        .tagline {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: white;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: slideUp 1s ease-out 0.3s backwards;
+        }
+
+        .info-section {
+            background: rgba(255,255,255,0.9);
+            padding: 30px 40px;
+            border-radius: 20px;
+            margin: 30px auto;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: zoomIn 1s ease-out 0.6s backwards;
+        }
+
+        .info-section h2 {
+            color: #0891b2;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .price-info {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: #333;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .contact-section {
+            background: rgba(255,255,255,0.95);
+            padding: 25px 35px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease-out 0.9s backwards;
+        }
+
+        .contact-section h3 {
+            color: #0891b2;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 15px;
+        }
+
+        .contact-numbers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-number {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: #1e40af;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .contact-number:hover {
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(8,145,178,0.3);
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: white;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-out 1.2s backwards;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            animation: sparkle 2s ease-in-out infinite;
+            z-index: 15;
+        }
+
+        .sparkle:before {
+            content: '✦';
+            font-size: 20px;
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .info-section, .contact-section {
+                padding: 20px 25px;
+                margin: 20px 15px;
+            }
+
+            .logo {
+                letter-spacing: 4px;
+            }
+
+            .tagline {
+                letter-spacing: 2px;
+            }
+
+            .contact-numbers {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bubble {
+                display: none;
+            }
+
+            .light-ray {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Background elements -->
+        <div class="water-drop"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="light-ray"></div>
+        <div class="light-ray"></div>
+        
+        <!-- Sparkles -->
+        <div class="sparkle" style="top: 15%; right: 25%; animation-delay: 0s;"></div>
+        <div class="sparkle" style="bottom: 20%; left: 20%; animation-delay: 0.5s;"></div>
+        <div class="sparkle" style="top: 60%; right: 15%; animation-delay: 1s;"></div>
+
+        <!-- Main content -->
+        <div class="content">
+            <div class="logo">AQUA<br>NOVA</div>
+            <div class="tagline">Pure • Fresh • Natural Water</div>
+
+            <div class="info-section">
+                <h2>Water Bottle Price</h2>
+                <div class="price-info" style="font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: bold; color: #0891b2;">
+                    ₹20 Rs
+                </div>
+            </div>
+
+            <div class="contact-section">
+                <h3>Contact Us</h3>
+                <div class="contact-numbers">
+                    <a href="tel:8511459438" class="contact-number">📞 8511459438</a>
+                    <a href="tel:6353917414" class="contact-number">📞 6353917414</a>
+                </div>
+            </div>
+
+            <div class="footer">
+                Created By Purohit Parth and Parmar Adarsh
+            </div>
+        </div>
+    </div>
+</body>
+</html>
